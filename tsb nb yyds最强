@@ -1,0 +1,776 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TSB修脚王"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = game:GetService("CoreGui")
+
+local KeyAuthGui = Instance.new("ScreenGui")
+KeyAuthGui.Name = "KeyAuthGui"
+KeyAuthGui.ResetOnSpawn = false
+KeyAuthGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+KeyAuthGui.Parent = game:GetService("CoreGui")
+
+local KeyAuthFrame = Instance.new("Frame")
+KeyAuthFrame.Name = "极KeyAuthFrame"
+KeyAuthFrame.Size = UDim2.new(0, 400, 0, 250)
+KeyAuthFrame.Position = UDim2.new(0.5, -200, 0.5, -125)
+KeyAuthFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+KeyAuthFrame.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+KeyAuthFrame.BorderSizePixel = 0
+KeyAuthFrame.Parent = KeyAuthGui
+
+local KeyAuthCorner = Instance.new("UICorner")
+KeyAuthCorner.CornerRadius = UDim.new(0, 12)
+KeyAuthCorner.Parent = KeyAuthFrame
+
+local KeyAuthStroke = Instance.new("UIStroke")
+KeyAuthStroke.Color = Color3.fromRGB(100, 150, 200)
+KeyAuthStroke.Thickness = 2
+KeyAuthStroke.PParent = KeyAuthFrame
+
+local KeyAuthTitle = Instance.new("TextLabel")
+KeyAuthTitle.Name = "KeyAuthTitle"
+KeyAuthTitle.Size = UDim2.new(1, 0, 0, 50)
+KeyAuthTitle.Position = UDim2.new(0, 0, 0极, 0)
+KeyAuthTitle.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+KeyAuthTitle.BorderSizePixel = 0
+KeyAuthTitle.Text = "卡密验证"
+KeyAuthTitle.TextColor3 = Color3.new(1, 1, 1)
+KeyAuthTitle.TextSize = 18
+KeyAuthTitle.Font = Enum.Font.GothamBold
+KeyAuthTitle.Parent = KeyAuthFrame
+
+local KeyAuthInput = Instance.new("TextBox")
+KeyAuthInput.Name = "KeyAuthInput"
+KeyAuthInput.Size = UDim2.new(0.8, 0, 0, 50)
+KeyAuthInput.Position = UDim2.new(0.1, 0, 0.3, 0)
+KeyAuthInput.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+KeyAuthInput.BorderSizePixel = 0
+KeyAuthInput.PlaceholderText = "请输入卡密"
+KeyAuthInput.PlaceholderColor3 = Color3.new(0.5, 0.5, 0.5)
+KeyAuthInput.TextColor3 = Color3.new(1, 1, 1)
+KeyAuthInput.TextSize = 16
+KeyAuthInput.Font = Enum.Font.Gotham
+KeyAuthInput.Parent = KeyAuthFrame
+
+local KeyAuthButton = Instance.new("TextButton")
+KeyAuthButton.Name = "KeyAuthButton"
+KeyAuthButton.Size = UDim2.new(0.8, 0, 0, 50)
+KeyAuthButton.Position = UDim2.new(0.1, 0, 0.6, 0)
+KeyAuthButton.BackgroundColor3 = Color3.new(0, 0.5, 1)
+KeyAuthButton.BorderSizePixel = 0
+KeyAuthButton.Text = "验证"
+KeyAuthButton.TextColor3 = Color3.new(1, 1, 1)
+KeyAuthButton.TextSize = 16
+KeyAuthButton.Font = Enum.Font.GothamBold
+KeyAuthButton.Parent = KeyAuthFrame
+
+local KeyAuthInputCorner = Instance.new("UICorner")
+KeyAuthInputCorner.CornerRadius = UDim.new(0, 6)
+KeyAuthInputCorner.Parent = KeyAuthInput
+
+local KeyAuthButtonCorner = Instance.new("UICorner")
+KeyAuthButtonCorner.CornerRadius = UDim.new(0, 6)
+KeyAuthButtonCorner.Parent = KeyAuthButton
+
+local correctKey = "8Xq4k2P9rW7n5v1L3tB"
+local authPassed = false
+local WhitelistGui = Instance.new("ScreenGui")
+WhitelistGui.Name = "WhitelistGui"
+WhitelistGui.ResetOnSpawn = false
+WhitelistGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+WhitelistGui.Enabled = false
+WhitelistGui.Parent = game:GetService("CoreGui")
+
+local WhitelistFrame = Instance.new("Frame")
+WhitelistFrame.Name = "WhitelistFrame"
+WhitelistFrame.Size = UDim2.new(0, 400, 0, 250)
+WhitelistFrame.Position = UDim2.new(0.5, -200, 0.5, -125)
+WhitelistFrame.AnchorPoint = Vector2.new(0.5, 0.极5)
+WhitelistFrame.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+WhitelistFrame.BorderSizePixel = 0
+WhitelistFrame.Parent = WhitelistGui
+
+local WhitelistCorner = Instance.new("UICorner")
+WhitelistCorner.CornerRadius = UDim.new(0, 12)
+WhitelistCorner.Parent = WhitelistFrame
+
+local WhitelistStroke = Instance.new("UIStroke")
+WhitelistStroke.Color = Color3.fromRGB(100, 150, 200)
+WhitelistStroke.Thickness = 2
+WhitelistStroke.Parent = WhitelistFrame
+
+local WhitelistTitle = Instance.new("TextLabel")
+WhitelistTitle.Name = "WhitelistTitle"
+WhitelistTitle.Size = UDim2.new(1, 0, 0, 50)
+WhitelistTitle.Position = UDim2.new(0, 0, 0, 0)
+WhitelistTitle.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+WhitelistTitle.BorderSizePixel = 0
+WhitelistTitle.Text = "白名单验证"
+WhitelistTitle.TextColor3 = Color3.new(1, 1, 1)
+WhitelistTitle.TextSize = 18
+WhitelistTitle.Font = Enum.Font.GothamBold
+WhitelistTitle.Parent = WhitelistFrame
+
+local WhitelistButton = Instance.new("TextButton")
+WhitelistButton.Name = "WhitelistButton"
+WhitelistButton.Size = UDim2.new(0.8, 0, 0, 50)
+WhitelistButton.Position = UDim2.new(0.1, 0, 0.5, 0)
+WhitelistButton.BackgroundColor3 = Color3.new(0, 0.5, 1)
+WhitelistButton.BorderSizePixel = 0
+WhitelistButton.Text = "验证白名单"
+WhitelistButton.TextColor3 = Color3.new(1, 1, 1)
+WhitelistButton.TextSize = 16
+WhitelistButton.Font = Enum.Font.GothamBold
+WhitelistButton.Parent = WhitelistFrame
+
+local WhitelistButtonCorner = Instance.new("UICorner")
+WhitelistButtonCorner.CornerRadius = UDim.new(0, 6)
+WhitelistButtonCorner.Parent = WhitelistButton
+
+local AnnounceGui = Instance.new("ScreenGui")
+AnnounceGui.Name = "AnnounceGui"
+AnnounceGui.ResetOnSpawn = false
+AnnounceGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+AnnounceGui.Enabled = false
+AnnounceGui.Parent = game:GetService("CoreGui")
+
+local AnnounceFrame = Instance.new("Frame")
+AnnounceFrame.Name = "AnnounceFrame"
+AnnounceFrame.Size = UDim2.new(0, 500, 0, 350)
+AnnounceFrame.Position = UDim2.new(0.5, -250, 0.5, -175)
+AnnounceFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+AnnounceFrame.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+AnnounceFrame.BorderSizePixel = 0
+AnnounceFrame.Parent = AnnounceGui
+
+local AnnounceCorner = Instance.new("UICorner")
+AnnounceCorner.CornerRadius = UDim.new(0, 12)
+AnnounceCorner.Parent = AnnounceFrame
+
+local AnnounceStroke = Instance.new("UIStroke")
+AnnounceStroke.Color = Color3.fromRGB(100, 150, 200)
+AnnounceStroke.Thickness = 2
+AnnounceStroke.Parent = AnnounceFrame
+
+local AnnounceTitle = Instance.new("TextLabel")
+AnnounceTitle.Name = "AnnounceTitle"
+AnnounceTitle.Size = UDim2.new(1, 0, 0, 50)
+AnnounceTitle.Position = UDim2.new(0, 0, 0, 0)
+AnnounceTitle.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+AnnounceTitle.BorderSizePixel极 = 0
+AnnounceTitle.Text = "公告"
+AnnounceTitle.TextColor3 = Color3.new(极1, 1, 1)
+AnnounceTitle.TextSize = 18
+AnnounceTitle.Font = Enum.Font.GothamBold
+AnnounceTitle.Parent = AnnounceFrame
+
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"
+CloseButton.Size = UDim2.new(0, 35, 0, 35)
+CloseButton.Position = UDim2.new(1, -40, 0, 7)
+CloseButton.BackgroundColor3 = Color3.new(0.8, 0.2, 0.2)
+CloseButton.BorderSizePixel = 0
+CloseButton.Text = "×"
+CloseButton.TextColor3 = Color3.new(1, 1, 1)
+CloseButton.TextSize = 24
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Parent = AnnounceFrame
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 17)
+CloseCorner.Parent = CloseButton
+
+local AnnounceText = Instance.new("TextLabel")
+AnnounceText.Name = "AnnounceText"
+AnnounceText.Size = UDim2.new(0.9, 0, 0, 250)
+AnnounceText.Position = UDim2.new(0.05, 0, 0.2, 0)
+AnnounceText.BackgroundTransparency = 1
+AnnounceText.Text = "此脚本永久免费 如果你是买来的证明你被○了 倒卖4000+ 加入主群获得更多:1070748130"
+AnnounceText.TextColor3 = Color3.new(1, 1, 1)
+AnnounceText.TextSize = 16
+AnnounceText.TextWrapped = true
+AnnounceText.Font = Enum.Font.Gotham
+AnnounceText.Parent = AnnounceFrame
+
+local whitelistPassed = false
+local whitelistUser = "hejiahang1"
+local MainContainer = Instance.new("Frame")
+MainContainer.Name = "MainContainer"
+MainContainer.Size = UDim2.new(0, 300, 0, 500)
+MainContainer.Position = UDim2.new(0.5, -150, 0.5, -250)
+MainContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+MainContainer.BackgroundTransparency = 1
+MainContainer.Visible = false
+MainContainer.Parent = ScreenGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(1, 0, 1, 0)
+MainFrame.Position = UDim2.new(0, 0, 0, 0)
+MainFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+MainFrame.BackgroundTransparency = 0.1
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = MainContainer
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = MainFrame
+
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Color = Color3.fromRGB(100, 150, 200)
+UIStroke.Thickness = 2
+UIStroke.Parent = MainFrame
+
+local TitleBar = Instance.new("Frame")
+TitleBar.Name = "TitleBar"
+TitleBar.Size = UDim2.new(1, -4, 0, 30)
+TitleBar.Position = UDim2.new(0, 2, 0, 2)
+TitleBar.BackgroundColor3 = Color3.new(0, 0, 0)
+TitleBar.BackgroundTransparency = 0.3
+TitleBar.BorderSizePixel = 0
+TitleBar.Parent = MainFrame
+
+local TitleText = Instance.new("TextLabel")
+TitleText.Name = "TitleText"
+TitleText.Size = UDim2.new(0, 200, 1, 0)
+TitleText.Position = UDim2.new(0.5, -100, 0, 极0)
+TitleText.BackgroundTransparency = 1
+TitleText.Text = "TSB修脚王"
+TitleText.TextColor3 = Color3.new(1, 1, 1)
+TitleText.TextSize = 14
+TitleText.Font = Enum.Font.GothamBold
+TitleText.Parent = TitleBar
+
+local MinimizeButton = Instance.new("TextButton")
+MinimizeButton.Name = "MinimizeButton"
+MinimizeButton.Size = UDim2.new(0, 25, 0, 25)
+MinimizeButton.Position = UDim2.new(1, -30, 0.5, -12)
+MinimizeButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+MinimizeButton.BorderSizePixel = 0
+MinimizeButton.Text = "_"
+MinimizeButton.TextColor3 = Color3.new(1, 1, 1)
+MinimizeButton.TextSize = 16
+MinimizeButton.Font = Enum.Font.GothamBold
+MinimizeButton.PParent = TitleBar
+
+local MinimizeCorner = Instance.new("UICorner")
+MinimizeCorner.CornerRadius = UDim.new(0, 6)
+MinimizeCorner.Parent = MinimizeButton
+
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Name = "ContentFrame"
+ContentFrame.Size = UDim2.new(1, -8, 1, -50)
+ContentFrame.Position = UDim2.new(0, 4, 0, 40)
+ContentFrame.BackgroundTransparency = 1
+ContentFrame.Parent = MainFrame
+
+local PlayerDropdown = Instance.new("Frame")
+PlayerDropdown.Name = "PlayerDropdown"
+PlayerDropdown.Size = UDim2.new(1, 0, 0, 30)
+PlayerDropdown.Position = UDim2.new(0, 0, 0, 0)
+PlayerDropdown.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+PlayerDropdown.BorderSizePixel = 0
+PlayerDropdown.Parent = ContentFrame
+
+local DropdownCorner = Instance.new("UICorner")
+DropdownCorner.CornerRadius = UDim.new(0, 6)
+DropdownCorner.Parent = PlayerDropdown
+
+local DropdownButton = Instance.new("TextButton")
+DropdownButton.Name = "DropdownButton"
+DropdownButton.Size = UDim2.new(1, 0, 1, 0)
+DropdownButton.BackgroundTransparency = 1
+DropdownButton.Text = "选择玩家"
+DropdownButton.TextColor3 = Color3.new(1, 1, 1)
+DropdownButton.TextSize = 12
+DropdownButton.Font = Enum.Font.Gotham
+DropdownButton.Parent = PlayerDropdown
+
+local RefreshButton = Instance.new("TextButton")
+RefreshButton.Name = "RefreshButton"
+RefreshButton.Size = UDim2.new(1, 0, 0, 30)
+RefreshButton.Position = UDim2.new(0, 0, 0, 40)
+RefreshButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+RefreshButton.BorderSizePixel = 0
+RefreshButton.Text = "刷新列表"
+RefreshButton.TextColor3 = Color3.new(1, 1, 1)
+RefreshButton.TextSize = 12
+RefreshButton.Font = Enum.Font.GothamBold
+RefreshButton.Parent = ContentFrame
+
+local RefreshCorner = Instance.new("UICorner")
+RefreshCorner.CornerRadius = UDim.new(0, 6)
+RefreshCorner.Parent = RefreshButton
+
+local LockToggleFrame = Instance.new("Frame")
+LockToggleFrame.Name = "LockToggleFrame"
+LockToggleFrame.Size = UDim2.new(1, 0, 0, 30)
+LockToggleFrame.Position = UDim2.new(0, 0, 0, 80)
+LockToggleFrame.BackgroundTransparency = 1
+LockToggleFrame.Parent = ContentFrame
+
+local LockLabel = Instance.new("TextLabel")
+LockLabel.Name = "LockLabel"
+LockLabel.Size = UDim2.new(0, 100, 1, 0)
+LockLabel.BackgroundTransparency = 1
+LockLabel.Text = "修脚"
+LockLabel.TextColor3 = Color3.new(1, 1, 1)
+LockLabel.TextSize = 12
+LockLabel.Font = Enum.Font.Gotham
+LockLabel.TextXAlignment = Enum.TextXAlignment.Left
+LockLabel.Parent = LockToggleFrame
+
+local LockToggle = Instance.new("TextButton")
+LockToggle.Name = "LockToggle"
+LockToggle.Size = UDim2.new(0, 50, 1, 0)
+LockToggle.Position = UDim2.new(1, -50, 0, 0)
+LockToggle.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+LockToggle.BorderSizePixel = 0
+LockToggle.Text = ""
+LockToggle.Parent = LockToggleFrame
+
+local ToggleCorner = Instance.new("UIC极orner")
+ToggleCorner.CornerRadius = UDim.new(0, 15)
+ToggleCorner.Parent = LockToggle
+
+local ToggleKnob = Instance.new("Frame")
+ToggleKnob.Name = "ToggleKnob"
+ToggleKnob.Size = UDim2.new(0, 20, 0, 20)
+ToggleKnob.Position = UDim2.new(0, 3, 0.5, -10)
+ToggleKnob.BackgroundColor3 = Color3.new(0.7, 0.7, 0.7)
+ToggleKnob.BorderSizePixel = 0
+ToggleKnob.Parent = LockToggle
+
+local KnobCorner = Instance.new("UICorner")
+KnobCorner.CornerRadius = UDim.new(0, 10)
+KnobCorner.Parent = ToggleKnob
+
+local selectedPlayer = nil
+local lockEnabled = false
+local originalCFrame = nil
+local SkillToggleFrame = Instance.new("Frame")
+SkillToggleFrame.Name = "SkillToggleFrame"
+SkillToggleFrame.Size = UDim2.new(1, 0, 0, 30)
+SkillToggleFrame.Position = UDim2.new(0, 0, 0, 120)
+SkillToggleFrame.BackgroundTransparency = 1
+SkillToggleFrame.Parent = ContentFrame
+
+local SkillLabel = Instance.new("TextLabel")
+SkillLabel.Name = "SkillLabel"
+SkillLabel.Size = UDim2.new(0, 100, 1, 0)
+SkillLabel.BackgroundTransparency = 1
+SkillLabel.Text = "自动放技能"
+SkillLabel.TextColor3 = Color3.new(1, 1, 1)
+SkillLabel.TextSize = 12
+SkillLabel.Font = Enum.Font.Gotham
+SkillLabel.TextXAlignment = Enum.TextXAlignment.Left
+SkillLabel.Parent = SkillToggleFrame
+
+local SkillToggle = Instance.new("TextButton")
+SkillToggle.Name = "SkillToggle"
+SkillToggle.Size = UDim2.new(0, 50, 1, 0)
+SkillToggle.Position = UDim2.new(1, -50, 0, 0)
+SkillToggle.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+SkillToggle.BorderSizePixel = 0
+SkillToggle.Text = ""
+SkillToggle.Parent = SkillToggleFrame
+
+local SkillToggleCorner = Instance.new("UICorner")
+SkillToggleCorner.CornerRadius = UDim.new(0, 15)
+SkillToggleCorner.Parent = SkillToggle
+
+local SkillKnob = Instance.new("Frame")
+SkillKnob.Name = "SkillKnob"
+SkillKnob.Size = UDim2.new(0, 20极, 0, 20)
+SkillKnob.Position = UDim2.new(0, 3, 0.5, -10)
+SkillKnob.BackgroundColor3 = Color3.new(0.7, 0.7, 0.7)
+SkillKnob.BorderSizePixel = 0
+SkillKnob.Parent = SkillToggle
+
+local SkillKnobCorner = Instance.new("UICorner")
+SkillKnobCorner.CornerRadius = UDim.new(0, 10)
+SkillKnobCorner.Parent = SkillKnob
+
+local TrashcanButton = Instance.new("TextButton")
+TrashcanButton.Name = "TrashcanButton"
+TrashcanButton.Size = UDim2.new(1, 0, 0, 30)
+TrashcanButton.Position = UDim2.new(0, 0, 0, 160)
+TrashcanButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+TrashcanButton.BorderSizePixel = 0
+TrashcanButton.Text = "抱垃圾桶"
+TrashcanButton.TextColor3 = Color3.new(1, 1, 1)
+TrashcanButton.TextSize = 12
+TrashcanButton.Font = Enum.Font.GothamBold
+TrashcanButton.Parent = ContentFrame
+
+local TrashcanCorner = Instance.new("UICorner")
+TrashcanCorner.CornerRadius = UDim.new(0, 6)
+TrashcanCorner.Parent = TrashcanButton
+
+local DragonBallButton = Instance.new("TextButton")
+DragonBallButton.Name = "DragonBallButton"
+DragonBallButton.Size = UDim2.new(1, 0, 0, 30)
+DragonBallButton.Position = UDim2.new(0, 0, 0, 200)
+DragonBallButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+DragonBallButton.BorderSizePixel = 0
+DragonBallButton.Text = "龙珠美化"
+DragonBallButton.TextColor3 = Color3.new(1, 1, 1)
+DragonBallButton.TextSize = 极12
+DragonBallButton.Font = Enum.Font.GothamBold
+DragonBallButton.Parent = ContentFrame
+
+local DragonBallCorner = Instance.new("UICorner")
+DragonBallCorner.CornerRadius = UDim.new(0, 6)
+DragonBallCorner.Parent = DragonBallButton
+
+local CopyButton = Instance.new("TextButton")
+CopyButton.Name = "CopyButton"
+CopyButton.Size = UDim2.new(1极, 0, 0, 30)
+CopyButton.Position = UDim2.new(0, 0, 0, 240)
+CopyButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+CopyButton.BorderSizePixel = 0
+CopyButton.Text = "复制入群"
+CopyButton.TextColor3 = Color3.new(1, 1, 1)
+CopyButton.TextSize = 12
+CopyButton.Font = Enum.Font.GothamBold
+CopyButton.Parent = ContentFrame
+
+local CopyCorner = Instance.new("UICorner")
+CopyCorner.CornerRadius = UDim.new(0, 6)
+CopyCorner.Parent = CopyButton
+
+local ExtraText = Instance.new("TextLabel")
+ExtraText.Name = "ExtraText"
+ExtraText.Size = UDim2.new(1, 0, 0, 40)
+ExtraText.Position = UDim2.new(0, 0, 0, 280)
+ExtraText.BackgroundTransparency = 1
+ExtraText.Text = "所有脚本都分类好了(告别找不到想玩的脚本)\n作者:元宝+Dio Brando"
+ExtraText.TextColor3 = Color3.new(1, 1, 1)
+ExtraText.TextSize = 9
+ExtraText.TextWrapped = true
+ExtraText.Font = Enum.Font.Gotham
+ExtraText.Parent = ContentFrame
+
+local DropdownList = Instance.new("Frame")
+DropdownList.Name = "DropdownList"
+DropdownList.Size = UDim2.new(1, -4, 0, 100)
+DropdownList.Position = UDim2.new(0, 2, 0, 35)
+DropdownList.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+DropdownList.BorderSizePixel = 0
+DropdownList.Visible = false
+DropdownList.ClipsDescendants = true
+DropdownList.ZIndex = 100
+DropdownList.Parent = ScreenGui
+
+local DropdownListCorner = Instance.new("UICorner")
+DropdownListCorner.CornerRadius = UDim.new(0, 6)
+DropdownListCorner.Parent = DropdownList
+
+local DropdownListStroke = Instance.new("UIStroke")
+DropdownListStroke.Color = Color3.fromRGB(100, 150, 200)
+DropdownListStroke.Thickness = 1
+DropdownListStroke.Parent = DropdownList
+
+local ScrollingFrame = Instance.new("ScrollingFrame")
+ScrollingFrame.Name = "ScrollingFrame"
+ScrollingFrame.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame.BackgroundTransparency = 1
+ScrollingFrame.BorderSizePixel = 0
+ScrollingFrame.ScrollBarThickness = 3
+ScrollingFrame.ScrollBarImageColor3 = Color3.new(1, 1, 1)
+ScrollingFrame.ZIndex = 101
+ScrollingFrame.Parent = DropdownList
+
+local ListLayout = Instance.new("UIListLayout")
+ListLayout.Parent = ScrollingFrame
+
+local skillEnabled = false
+local dropdownOpen = false
+local lastSkillTime = 0
+local skillCooldown = 5
+local skillCycleCoroutine = nil
+local skillActive = false
+local function updatePlayerList()
+    for _, child in ipairs(ScrollingFrame:GetChildren()) do
+        if child:IsA("TextButton") then
+            child:Destroy()
+        end
+    end
+    
+    local players = Players:GetPlayers()
+    local playerCount = 0
+    
+    for _, plr in ipairs(players) do
+        if plr ~= player then
+            playerCount = playerCount + 1
+            local playerButton = Instance.new("TextButton")
+            playerButton.Name = plr.Name
+            playerButton.Size = UDim2.new(1, 0, 0, 25)
+            playerButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+            playerButton.BorderSizePixel = 0
+            playerButton.Text = plr.Name
+            playerButton.TextColor3 = Color3.new(1, 1, 1)
+            playerButton.TextSize = 11
+            playerButton.Font = Enum.Font.Gotham
+            playerButton.ZIndex = 102
+            playerButton.Parent = ScrollingFrame
+            
+            local buttonCorner = Instance.new("UICorner")
+            buttonCorner.CornerRadius = UDim.new(0, 4)
+            buttonCorner.Parent = playerButton
+            
+            playerButton.MouseButton1Click:Connect(function()
+                selectedPlayer = plr
+                DropdownButton.Text = plr.Name
+                DropdownList.Visible = false
+                dropdownOpen = false
+            end)
+        end
+    end
+    
+    ScrollingFrame.CanCanvasSize = UDim2.new(0, 0, 0, playerCount * 25)
+end
+
+local function updateDropdownPosition()
+    local dropdownPos = PlayerDropdown.AbsolutePosition
+    local dropdownSize = PlayerDropdown.AbsoluteSize
+    DropdownList.Position = UDim2.new(0, dropdownPos.X, 0, dropdownPos.Y + dropdownSize.Y + 5)
+    DropdownList.Size = UDim2.new(0, dropdownSize.X, 0, 100)
+end
+
+local function toggleLock()
+    if lockEnabled then
+        lockEnabled = false
+        TweenService:Create(ToggleKnob, TweenInfo.new(0.2), {Position = UDim2.new(0, 3, 0.5, -10)}):Play()
+        TweenService:Create(LockToggle, TweenInfo.new(0.2), {BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)}):Play()
+        
+        if originalCFrame and player.Character then
+            local humanoidRootPart = player.Character:FindFirstChild("HumanoidRootPart")
+            if humanoidRootPart then
+                humanoidRootPart.CFrame = originalCFrame
+            end
+        end
+    else
+        if selectedPlayer then
+            lockEnabled = true
+            if player.Character then
+                local humanoidRootPart = player.Character:FindFirstChild("HumanoidRootPart")
+                if humanoidRootPart then
+                    originalCFrame = humanoidRootPart.CFrame
+                end
+            end
+            TweenService:Create(ToggleKnob, TweenInfo.new(0.2), {Position = UDim2.new(1, -23, 0.5, -10)}):Play()
+            TweenService:Create(LockToggle, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(0, 170, 255)}):Play()
+        end
+    end
+end
+
+local function toggleSkill()
+    skillEnabled = not skillEnabled
+    if skillEnabled then
+        TweenService:Create(SkillKnob, TweenInfo.new(0.2), {Position = UDim2.new(1, -23, 0.5, -10)}):Play()
+        TweenService:Create(SkillToggle, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(0, 170, 255)}):Play()
+        skillActive = true
+    else
+        TweenService:Create(SkillKnob, TweenInfo.new(0.2), {Position = UDim2.new(0, 3, 0.5, -10)}):Play()
+        TweenService:Create(SkillToggle, TweenInfo.new(0.2), {BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)}极):Play()
+        skillActive = false
+    end
+end
+
+local function executeTrashcan()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/yes1nt/yes/refs/heads/main/Trashcan%20Man",true))()
+end
+
+local function executeDragonBall()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/GoldenPakiFusion/refs/heads/main/Script"))()
+end
+
+local function copyToClipboard()
+    setclipboard("1070748130")
+end
+
+local function minimizeUI()
+    local tweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    if MainContainer.Size.Y.Offset > 50 then
+        TweenService:Create(MainContainer, tweenInfo, {Size = UDim2.new(0, 300, 0, 30)}):Play()
+        ContentFrame.Visible = false
+        if dropdownOpen then
+            DropdownList.Visible = false
+        end
+    else
+        TweenService:Create(MainContainer, tweenInfo, {Size = UDim2.new(0, 300, 0, 500)}):Play()
+        ContentFrame.Visible = true
+        if dropdownOpen then
+            DropdownList.Visible = true
+            updateDropdownPosition()
+        end
+    end
+end
+
+local function keyAuthCheck()
+    local inputKey = KeyAuthInput.Text
+    if inputKey == correctKey then
+        authPassed = true
+        KeyAuthGui.Enabled = false
+        WhitelistGui.Enabled = true
+    else
+        KeyAuthInput.Text = ""
+        KeyAuthInput.PlaceholderText = "卡密错误，请重新输入"
+    end
+end
+
+local function whitelistCheck()
+    if player.Name == whitelistUser then
+        whitelistPassed = true
+        WhitelistGui.Enabled = false
+        AnnounceGui.Enabled = true
+    else
+        WhitelistButton.Text = "白名单验证失败"
+    end
+end
+
+local function closeAnnounce()
+    AnnounceGui.Enabled = false
+    MainContainer.Visible = true
+end
+
+KeyAuthButton.MouseButton1Click:Connect(keyAuthCheck)
+
+KeyAuthInput.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        keyAuthCheck()
+    end
+end)
+
+WhitelistButton.MouseButton1Click:Connect(whitelistCheck)
+
+CloseButton.MouseButton1Click:Connect(closeAnnounce)
+
+DropdownButton.MouseButton1Click:Connect(function()
+    dropdownOpen = not dropdownOpen
+    DropdownList.Visible = dropdownOpen
+    if dropdownOpen then
+        updatePlayerList()
+        updateDropdownPosition()
+    end
+end)
+
+RefreshButton.MouseButton1Click:Connect(function()
+    updatePlayerList()
+    if dropdownOpen then
+        DropdownList.Visible = true
+        updateDropdownPosition()
+    end
+end)
+
+LockToggle.MouseButton1Click:Connect(toggleLock)
+SkillToggle.MouseButton1Click:Connect(toggleSkill)
+TrashcanButton.MouseButton1Click:Connect(executeTrashcan)
+DragonBallButton.MouseButton1Click:Connect(executeDragonBall)
+CopyButton.MouseButton1Click:Connect(copyToClipboard)
+MinimizeButton.MouseButton1Click:Connect(minimizeUI)
+local function skillCycle()
+    while skillActive and player.Character do
+        local backpack = player:FindFirstChildOfClass("Backpack")
+        local character = player.Character
+        local tools = {}
+        
+        if backpack then
+            for _, item in ipairs(backpack:GetChildren()) do
+                if item:IsA("Tool") then
+                    table.insert(tools, item)
+                end
+            end
+        end
+        
+        if character then
+            for _, item in ipairs(character:GetChildren()) do
+                if item:IsA("Tool") then
+                    table.insert(tools, item)
+                end
+            end
+        end
+        
+        if #tools >= 3 then
+            for i = 1, 3 do
+                if not skillActive then
+                    break
+                end
+                
+                local currentTool = tools[i]
+                if currentTool then
+                    if currentTool.PParent == backpack then
+                        currentTool.Parent = character
+                    end
+                    wait(0.1)
+                end
+                wait(skillCooldown)
+            end
+        else
+            wait(skillCooldown)
+        end
+    end
+end
+
+SkillToggle.MouseButton1Click:Connect(function()
+    toggleSkill()
+    if skillActive then
+        if skillCycleCoroutine then
+            coroutine.close(skillCycleCoroutine)
+            skillCycleCoroutine = nil
+        end
+        skillCycleCoroutine = coroutine.create(skillCycle)
+        coroutine.resume(skillCycleCoroutine)
+    else
+        if skillCycleCoroutine then
+            coroutine.close(skillCycleCoroutine)
+            skillCycleCoroutine = nil
+        end
+    end
+end)
+
+RunService.Heartbeat:Connect(function()
+    if authPassed and whitelistPassed and MainContainer.Visible then
+        if lockEnabled and selectedPlayer and player.Character then
+            local humanoidRootPart = player.Character:FindFirstChild("HumanoidRootPart")
+            local targetChar = selectedPlayer.Character
+            local targetRoot = targetChar and targetChar:FindFirstChild("HumanoidRootPart")
+            
+            if humanoidRootPart and targetRoot then
+                local targetPos = targetRoot.Position
+                local offset = Vector3.new(0, -5, 0)
+                local newPosition = targetPos + offset
+                
+                local lookAtCFrame = CFrame.lookAt(newPosition, targetPos + Vector3.new(0, 1, 0))
+                local finalCFrame = lookAtCFrame * CFrame.Angles(0, 0, 0)
+                
+                humanoidRootPart.CFrame = finalCFrame
+            end
+        end
+    end
+end)
+
+updatePlayerList()
+
+if not UserInputService.TouchEnabled then
+    MainContainer.Size = UDim2.new(0, 300, 0, 500)
+    KeyAuthFrame.Size = UDim2.new(0, 400, 0, 250)
+    WhitelistFrame.Size = UDim2.new(0, 400, 0, 250)
+    AnnounceFrame.Size = UDim2.new(0, 500, 0, 350)
+else
+    MainContainer.Size = UDim2.new(0, 280, 0, 480)
+    KeyAuthFrame.Size = UDim2.new(0, 380, 0, 230)
+    WhititelistFrame.Size = UDim2.new(0, 380, 0, 230)
+    AnnounceFrame.Size = UDim2.new(0, 480, 0, 330)
+end
+
+print("TSB修脚王 加载完成！等待卡密验证...")
